@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d7ce0972f20d1d49b0769a1590bd952, type: 3}
+  m_Name: Bronze
+  m_EditorClassIdentifier: Assembly-CSharp::RuneSoundSet
+  links:
+  - {fileID: 8300000, guid: 56feca32692dfe640b3a4c8e68abb633, type: 3}
+  - {fileID: 8300000, guid: e8b7c6e84157b7a4e8abb194f05d338b, type: 3}
+  - {fileID: 8300000, guid: b05e946314f6aac40917f08912082061, type: 3}
+  charge: {fileID: 8300000, guid: 7f8d3ef8edf35cf4a8d095e7982a0752, type: 3}
+  shatter: {fileID: 8300000, guid: ed9f737f88ea37947813493ea81d1bab, type: 3}
+  gather: {fileID: 8300000, guid: 78265e11d946f0840930e81de5d33dc9, type: 3}
+  launch: {fileID: 8300000, guid: 9e4f288b485251e4abdb5f5ce15fd11f, type: 3}
+  impacts:
+  - {fileID: 8300000, guid: fcc7a614f4290ee418a60c19cd5ae320, type: 3}
+  - {fileID: 8300000, guid: e8e21c344ced96a4784468695a63f73f, type: 3}
+  - {fileID: 8300000, guid: 706a0ae1ff958664189c37f9228d2078, type: 3}
+  notes:
+  - {fileID: 8300000, guid: 948d78f06f68b424daa7607fd41840fa, type: 3}
+  - {fileID: 8300000, guid: b708a69b6c79b93458aaa8e4c1b1064f, type: 3}
+  - {fileID: 8300000, guid: 0bd55be51acb1904198c1e45b245bb5e, type: 3}
+  - {fileID: 8300000, guid: 855ac651849e7df43857388b838a3321, type: 3}
+  - {fileID: 8300000, guid: 3c1a10ab59f68c040a355e9abbc0140c, type: 3}
+  - {fileID: 8300000, guid: c3dd0275bc7ee704e9d4d1ff61226fac, type: 3}
+  lift: {fileID: 8300000, guid: 460d8c8d624dcb4498e3e79289df1303, type: 3}
+  chord: {fileID: 8300000, guid: 711b5126ae6987f4eb2c69e9f18446a2, type: 3}
+  close: {fileID: 8300000, guid: 459e317ea97e3c14ca3d8599a5a83a60, type: 3}
+  doubleClose: {fileID: 8300000, guid: 6ba2159fbd194d942bb5bfd624934097, type: 3}
+  crown: {fileID: 8300000, guid: a01c95ea0f7d6c74e88edf9e0914dad1, type: 3}

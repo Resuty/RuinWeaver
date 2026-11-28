@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 1a226e0c8bf54c94c83592e825db8d60
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - throwAction: {fileID: -7410719063327362155, guid: 6abe0fd4e426aaa46bc7df08bb9d1907, type: 3}
+  - targetSelector: {instanceID: 0}
+  - runeQueue: {instanceID: 0}
+  - handView: {instanceID: 0}
+  - animationController: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

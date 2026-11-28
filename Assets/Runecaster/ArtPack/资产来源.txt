@@ -1,0 +1,35 @@
+﻿主角模型与十段动作来自用户提供的 RelicRunecaster_Unity_FBX-v3.zip。三张符牌与七件碎片来自用户提供的《遗迹符牌_Unity_URP.zip》。
+
+祭坛模块、符轨、特效、界面图及背景沿用本项目制作资产，石材纹理与背景绘景在制作中使用了 ImageGen。
+
+社区模型作者、作品页及授权标注摘自下载时随模型保存的记录。敌人骨骼、动作、淡出和 Unity 适配来自本项目。
+
+Crystal Golem
+Post: https://www.meshy.ai/posts/01a20dbd-e06e-74c5-8b17-0e9d8680e580
+Author: Gale Studio 27
+License: CC0
+
+Grovebound Sentinel
+Post: https://www.meshy.ai/posts/01a1fa96-8254-704f-a0a5-ea9414c472d2
+Author: Nadia York
+License: CC0
+
+lava golem
+Post: https://www.meshy.ai/posts/lava-golem-01a09b0b-7ff8-71be-ab72-9058d16eca1c
+Author: gumusibrahim275
+License: CC0
+
+10 Floor Tile - Wizard Tower
+Post: https://www.meshy.ai/posts/019f31ea-cf39-7bec-b805-85b4c7983b30
+Author: big_milsy
+License: CC0
+
+Mossy Stone Outcrop
+Post: https://www.meshy.ai/posts/01a1eeb7-4a65-73e3-9c34-1bf5541e498c
+Author: ashencactus
+License: CC0
+
+Stone Pillar
+Post: https://www.meshy.ai/posts/019f4bcb-e5e8-731d-8dad-53a9c046daee
+Author: melia.tvconsole
+License: CC0

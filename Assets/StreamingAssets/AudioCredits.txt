@@ -1,0 +1,23 @@
+Runecaster — battle music and rune sound credits
+
+Current battle music
+Combo Ricochet — supplied by the project owner in Combo_Ricochet.zip for this Runecaster project.
+The unaltered 24-bit WAV is the playback master. The accompanying MIDI gives D minor, 165 BPM, 4/4 and 48 bars. Original composition/recording credits and a separate public redistribution license were not supplied in the archive. The project owner's instruction covers use here; third-party reuse terms are unspecified.
+WAV SHA-256: b27d85a68624e257ce1d7c79c5ed50c675612d5115dfcdc02bb83c2999348540
+
+Foley and pitched percussion used in Bronze and Crystal
+RPG Sound Pack — artisticdude. Sword, bead, bottle, coin, small metal and chainmail clips.
+https://opengameart.org/content/rpg-sound-pack
+Swishes Sound Pack — artisticdude. Recorded swings, used for projectile launches and reversed for the intake.
+https://opengameart.org/content/swishes-sound-pack
+Glass Break — Till Behrend, uploaded with permission by TinyWorlds.
+https://opengameart.org/content/glass-break
+75 CC0 breaking / falling / hit sfx — rubberduck. Rock, glass and metal hits and debris.
+https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+VS Chamber Orchestra 2: Community Edition — Versilian Studios and contributors. Recorded glockenspiel and marimba, sampled at multiple pitches.
+https://versilian-studios.com/vsco-community/
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion
+
+The external Foley and pitched percussion libraries listed immediately above are offered under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Runecaster edits include excerpting, layering, equalization, envelopes, pitch selection, chord voicing and gain adjustments. Other retained cues are from the existing Runecaster project.

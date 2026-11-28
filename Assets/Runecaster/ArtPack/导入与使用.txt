@@ -1,0 +1,14 @@
+遗迹符文战斗 · Unity 美术资源包
+
+适用环境
+Unity 6000.6.0f1，Universal Render Pipeline 17.6.0。在 Unity 的 Assets → Import Package → Custom Package 中选择本文件并保留全部勾选项，或将 .unitypackage 拖到 Project 窗口。若导入到已有工程，Unity 会在导入窗口列出同 GUID 的原项目资产。模型使用 Unity 原生 FBX 导入器，材质使用 URP。建议先打开 Assets/Runecaster/ArtPack/RuneCards/RuneCards.unity 检查牌面。
+
+资源入口（相对于 Assets/Runecaster）
+• ArtPack/Hero/Runecaster.prefab 为主角 v3，含 Humanoid Avatar 与十个 Animator 状态，默认 IdleCenter。状态名与 AnimationSet/Models 下的动作同名。在 AnimationSet/AnimationPreview.unity 可依次选择十段动作。
+• CommunityEnemies 下的 CrystalGolem、LavaGolem、GroveboundSentinel 各有独立 Prefab。Animator 触发器 Attack、Hit、Death 对应双手砸地、受击和原地淡出。预览场景 EnemyReactions.unity 支持 3 砸地、1 受击、2 淡出、R 复位。
+• ArtPack/RuneCards 中 Crack、Seal、Resonance 分别为裂、镇、鸣，牌面尺寸约 10 × 16 厘米。Fragments 下的七个 Prefab 可分别实例化。FBX、URP 材质和共享贴图均随包提供。
+• ArtPack/ArcRuneRail.prefab 的三种牌已指向本次成品。运行时可通过 ArcRuneRail.Arrange 传入牌序，0、1、2 分别表示裂、镇、鸣。
+• ArtPack/Environment 提供社区地砖、苔石和石柱。当前工程的 Production/Stonework/Prefabs 提供祭坛、拱门、阶梯、残墙、柱、立石、碎石、蕨类和远景，Production/Prefabs 提供特效，Production/Tracks/Prefabs 提供战斗符轨与玩家牌盒。当前战斗 UI 在 Production/UI/BattleHud 和 RuneIcons，原祭坛演示图在 Production/UI/SanctuaryPreview。完整路径见工程 Docs/美术资源清单.md。
+• ArtPack/SanctuaryArt.unity 是美术摆放场景，含祭坛、远景、当前主角、三个敌人和符轨。进入播放模式可看到三个符轨各自的八张牌。角色与符牌的独立预览适合近看。
+
+资产来源见同目录的《资产来源.txt》。

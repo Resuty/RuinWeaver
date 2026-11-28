@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d7ce0972f20d1d49b0769a1590bd952, type: 3}
+  m_Name: Crystal
+  m_EditorClassIdentifier: Assembly-CSharp::RuneSoundSet
+  links:
+  - {fileID: 8300000, guid: d5c17bc1109e3134185d9bd6cb72969f, type: 3}
+  - {fileID: 8300000, guid: 5ca5c2b1492eecb42ac129d2a2fdeb2a, type: 3}
+  - {fileID: 8300000, guid: e94d087d5395c9d4597948b067127c82, type: 3}
+  charge: {fileID: 8300000, guid: 1ffd815432f1dcb42a64d9cd2ab8c371, type: 3}
+  shatter: {fileID: 8300000, guid: 98773f901b04aad4d8bb22c300c85bd2, type: 3}
+  gather: {fileID: 8300000, guid: 3242db18c798a25449aa02447f1c68eb, type: 3}
+  launch: {fileID: 8300000, guid: 783e4fbc18196e143a2fbc6b7b59e5d1, type: 3}
+  impacts:
+  - {fileID: 8300000, guid: e51945d0b54629b41906a09bd12ed137, type: 3}
+  - {fileID: 8300000, guid: e5644e1a420f1024ea25e0905e763612, type: 3}
+  - {fileID: 8300000, guid: 75fb39c5018990b41acf408adcfec2f7, type: 3}
+  notes:
+  - {fileID: 8300000, guid: f0e2ab2e818974a4985f732573a024ed, type: 3}
+  - {fileID: 8300000, guid: 7f20fce4d57aa1d48aea1a9ad15fa9c0, type: 3}
+  - {fileID: 8300000, guid: ef8c3bd61235bc9499c99a1137769b75, type: 3}
+  - {fileID: 8300000, guid: 69377025d055fc244acf69c7571ba973, type: 3}
+  - {fileID: 8300000, guid: a0e45bad4437b3a478c61aa50641f689, type: 3}
+  - {fileID: 8300000, guid: b2d830abaf6e1ef40a7ff6a32c45e099, type: 3}
+  lift: {fileID: 8300000, guid: 701c431812d57d24e94898bec6f0b29a, type: 3}
+  chord: {fileID: 8300000, guid: 30907db6e020bb344869ab4ff1d1542d, type: 3}
+  close: {fileID: 8300000, guid: 7a7d26700a9bccc46a1bb38c457b6f27, type: 3}
+  doubleClose: {fileID: 8300000, guid: e166ef1ed4df4a14ab7b765abbac47b5, type: 3}
+  crown: {fileID: 8300000, guid: 804856612785eae4fa0e7fb98a67ef73, type: 3}

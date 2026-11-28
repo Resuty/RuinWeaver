@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6446602890027507649
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_Name
+      value: CrystalGolem
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f9c73a81251bea146a609da25ed66706, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8921336886418682785}
+  m_SourcePrefab: {fileID: 100100000, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+--- !u!137 &2687695859897660403 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8951592593496763442, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+  m_PrefabInstance: {fileID: 6446602890027507649}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6176553837832544912 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 89f96ab6126a82249a5c27b1cbab9cbb, type: 3}
+  m_PrefabInstance: {fileID: 6446602890027507649}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8921336886418682785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6176553837832544912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c188081310ceeb141bcb2b59831dbc1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibility
+  surface: {fileID: 2687695859897660403}
+  solidMaterial: {fileID: 2100000, guid: e221534e2a753da488b7df3fcf706114, type: 2}
+  fadeMaterial: {fileID: 2100000, guid: dbfee588b714b7c4d9564da948291099, type: 2}
+  opacity: 1

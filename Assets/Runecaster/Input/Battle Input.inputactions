@@ -1,0 +1,99 @@
+{
+    "version": 1,
+    "name": "Battle Input",
+    "maps": [
+        {
+            "name": "Battle",
+            "id": "1d49b95c-0644-456b-9792-7800d386335c",
+            "actions": [
+                {
+                    "name": "Select left",
+                    "type": "Button",
+                    "id": "748048b9-87ce-49b4-8bb9-0adc76ca59b0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Select Right",
+                    "type": "Button",
+                    "id": "ac17c6b1-3e82-4a5b-aa90-e913f00712db",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Select Center",
+                    "type": "Button",
+                    "id": "c4e147f6-0e24-4044-be3b-4558b40572d1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Throw",
+                    "type": "Button",
+                    "id": "0e552003-f9d2-4480-a1d3-f78cec7479a9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f180c902-3ef8-4ac1-b7ee-1c4c7b5f9a32",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select left",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a25609ef-97ad-4675-bbd3-398d4e779338",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select Right",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ff3cd03-754f-4c74-9184-a637f3f3c36a",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select Center",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "07c37166-2b6c-4016-b02d-03e6846df701",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
