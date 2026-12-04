@@ -9,14 +9,18 @@ public class RuneHandView : MonoBehaviour
 
     private void Start()
     {
+        runeQueue.SelectionChanged += RefreshCard;
         RefreshCard();
     }
+
+    void OnDestroy() { if (runeQueue) runeQueue.SelectionChanged -= RefreshCard; }
 
     public void RefreshCard()
     {
         // 如果 heldCard 不为空，销毁旧的符牌实例
         if (heldCard != null)
         {
+            heldCard.SetActive(false);
             Destroy(heldCard);
         }
         // 使用 PeekNext() 获取当前符牌的 RuneData

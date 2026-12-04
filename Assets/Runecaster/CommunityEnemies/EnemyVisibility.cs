@@ -9,6 +9,9 @@ public sealed class EnemyVisibility : MonoBehaviour
     MaterialPropertyBlock properties;
     static readonly int Tint = Shader.PropertyToID("_BaseColor");
 
+    const float DeathFadeDuration = .9f;
+    float deathStarted = -1;
+    bool deathFinished;
     float flashUntil, flashDuration;
     Color flashTint;
     public void Flash(Color color, float duration)
@@ -18,9 +21,14 @@ public sealed class EnemyVisibility : MonoBehaviour
         flashUntil = Time.time + flashDuration;
         Apply();
     }
+    public void FadeOut()
+    {
+        if (deathStarted < 0) deathStarted = Time.unscaledTime;
+    }
+
     void LateUpdate()
     {
-        if (flashUntil <= 0) return;
+        if (flashUntil <= 0 && (deathStarted < 0 || deathFinished)) return;
         if (Time.time >= flashUntil) flashUntil = 0;
         Apply();
     }
@@ -30,10 +38,16 @@ public sealed class EnemyVisibility : MonoBehaviour
 
     void Apply()
     {
-        if (!surface || !solidMaterial || !fadeMaterial) return;
-        surface.forceRenderingOff = opacity <= 0;
-        bool fading = opacity > 0 && opacity < 1;
-        var material = fading ? fadeMaterial : solidMaterial;
+        if (!surface) return;
+        float visible = opacity;
+        if (deathStarted >= 0)
+        {
+            visible = 1 - Mathf.SmoothStep(0, 1, (Time.unscaledTime - deathStarted) / DeathFadeDuration);
+            deathFinished = visible <= 0;
+        }
+        surface.forceRenderingOff = visible <= 0;
+        if (!solidMaterial || !fadeMaterial) return;
+        var material = visible > 0 && visible < 1 ? fadeMaterial : solidMaterial;
         if (surface.sharedMaterial != material) surface.sharedMaterial = material;
         properties ??= new MaterialPropertyBlock();
         surface.GetPropertyBlock(properties);
@@ -45,7 +59,7 @@ public sealed class EnemyVisibility : MonoBehaviour
             lit.a = tint.a;
             tint = lit;
         }
-        tint.a *= Mathf.Clamp01(opacity);
+        tint.a *= Mathf.Clamp01(visible);
         properties.SetColor(Tint, tint);
         surface.SetPropertyBlock(properties);
     }

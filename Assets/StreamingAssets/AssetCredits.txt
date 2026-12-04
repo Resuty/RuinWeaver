@@ -1,0 +1,30 @@
+Ruinweaver | アセットクレジット
+
+主人公の3Dモデル
+Created with Hi3D. 設定画をもとに生成したモデルを加工し、制作者が提供したFBXとアニメーションを使用しています。
+https://www.hi3d.ai/
+
+守衛モデル（Meshy Community、CC0 1.0）
+Lava Golem — gumusibrahim275
+https://www.meshy.ai/posts/lava-golem-01a09b0b-7ff8-71be-ab72-9058d16eca1c
+Grovebound Sentinel — Nadia York
+https://www.meshy.ai/posts/01a1fa96-8254-704f-a0a5-ea9414c472d2
+Crystal Golem — Gale Studio 27
+https://www.meshy.ai/posts/01a20dbd-e06e-74c5-8b17-0e9d8680e580
+ゲーム向けにメッシュ、リグ、アニメーション、マテリアルを調整しています。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+遺跡・符牌・符軌
+プロジェクトの制作素材と制作者の提供素材を使用しています。
+
+フォント（SIL Open Font License 1.1）
+Cormorant Garamond — Christian Thalmann (Catharsis Fonts)
+Noto Sans CJK SC／JP — The Noto Project Authors
+Liberation Sans — Ascender Corporation / Red Hat
+同梱のOFLファイルを参照してください。
+
+音楽・効果音
+詳細は同梱のAudioCredits.txtを参照してください。
+
+ランタイム
+Unity、Universal Render Pipeline、Cinemachine、Input System、uGUI／TextMesh Proを使用しています。

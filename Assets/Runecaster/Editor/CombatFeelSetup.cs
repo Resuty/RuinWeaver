@@ -22,7 +22,7 @@ public static class CombatFeelSetup
         var master=type.GetProperty("masterGroup",Internal).GetValue(mixer);
         foreach (var name in new[]{"Music","Environment","Foley","Matches","Strikes","Rewards"})
         {
-            if(mixer.FindMatchingGroups("Master/"+name).Length>0) continue;
+            if(mixer.FindMatchingGroups(name).Any(g=>g.name==name)) continue;
             var group=type.GetMethod("CreateNewGroup",Internal).Invoke(mixer,new object[]{name,false});
             type.GetMethod("AddChildToParent",Internal).Invoke(mixer,new[]{group,master});
 
@@ -117,7 +117,7 @@ public static class CombatFeelSetup
         var hud=Object.FindFirstObjectByType<BattleHud>();
         var c=hud.audioView;
         var mixer=Mixer();
-        AudioMixerGroup Bus(string n)=>mixer.FindMatchingGroups("Master/"+n).Single();
+        AudioMixerGroup Bus(string n)=>mixer.FindMatchingGroups(n).Single(g=>g.name==n);
         c.resolver=hud.resolver; c.thrower=hud.thrower; c.selector=hud.selector; c.outputCamera=hud.worldCamera;
         c.ordinaryBus=Bus("Foley"); c.hitBus=Bus("Strikes"); c.rewardBus=Bus("Rewards");
         c.musicBus=Bus("Music"); c.environmentBus=Bus("Environment");

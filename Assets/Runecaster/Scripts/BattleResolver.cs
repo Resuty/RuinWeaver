@@ -394,6 +394,14 @@ public class BattleResolver : MonoBehaviour
             }
             yield return StartCoroutine(rail.InsertRandomCard());
         }
+
+        // Existing damage and attack rewards count toward the rail's minimum.
+        foreach (CombatHealth enemy in enemies)
+        {
+            if (enemy == null || enemy.IsDead) continue;
+            var rail = enemy.GetComponentInChildren<RuneRail>();
+            if (rail) yield return rail.RefillMinimum();
+        }
     }
     public BattleResult GetBattleResult()
     {

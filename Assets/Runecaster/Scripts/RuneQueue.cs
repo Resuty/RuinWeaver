@@ -8,6 +8,21 @@ public class RuneQueue : MonoBehaviour
     private Queue<RuneData> queue = new Queue<RuneData>();
 
     public event System.Action Drawn;
+    public event System.Action SelectionChanged;
+    public const int SelectableCount = 3;
+    public int SelectedSlot { get; private set; }
+    public int LastDrawnSlot { get; private set; }
+
+    public bool Select(int index)
+    {
+        if (index < 0 || index >= SelectableCount) return false;
+        if (index != SelectedSlot)
+        {
+            SelectedSlot = index;
+            SelectionChanged?.Invoke();
+        }
+        return true;
+    }
 
     private const int PreviewCount = 5;
     private const int CopiesPerType = 3;
@@ -53,22 +68,42 @@ public class RuneQueue : MonoBehaviour
 
     public RuneData PeekNext()
     {
-        // TODO：读取队首，不删除
-        return queue.Peek();
+        return PeekSlot(SelectedSlot);
     }
 
-    public RuneData DrawNext()
+    public RuneData PeekSlot(int index)
     {
-        // TODO 1：取出队首符牌，保存到局部变量
-        RuneData nextRune = queue.Dequeue();
-
-        // TODO 2：调用 EnsurePreview()
-        EnsurePreview();
-
-        // TODO 3：返回取出的符牌
-        Drawn?.Invoke();
-        return nextRune;
+        foreach(var rune in queue)
+            if(index--==0)return rune;
+        throw new System.ArgumentOutOfRangeException(nameof(index));
     }
+
+    public RuneData DrawNext() => DrawAt(SelectedSlot);
+
+    public RuneData DrawAt(int index)
+    {
+        if (index < 0 || index >= SelectableCount || index >= queue.Count)
+            throw new System.ArgumentOutOfRangeException(nameof(index));
+
+        // Restore the order of the skipped prefix after removing one entry.
+        int count = queue.Count;
+        RuneData drawn = null;
+        if (index == 0) drawn = queue.Dequeue();
+        else
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var rune = queue.Dequeue();
+                if (i == index) drawn = rune;
+                else queue.Enqueue(rune);
+            }
+        }
+        LastDrawnSlot = index;
+        EnsurePreview();
+        Drawn?.Invoke();
+        return drawn;
+    }
+
     public List<RuneData> GetPreview()
     {
         List<RuneData> preview = new List<RuneData>();

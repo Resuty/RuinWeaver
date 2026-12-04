@@ -56,6 +56,14 @@ public sealed class CombatAudioController : MonoBehaviour
         thrower.Settled += Settled;
     }
 
+    public void SetUserMute(bool muteMusic,bool muteEffects)
+    {
+        music.mute=muteMusic;
+        effects.mute=muteEffects;
+        foreach(var pool in new[]{ordinary,matches,hits,rewards})
+            if(pool!=null) foreach(var voice in pool) voice.mute=muteEffects;
+    }
+
     void OnDestroy()
     {
         if (!bound) return;

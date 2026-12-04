@@ -21,7 +21,12 @@ public sealed class CombatFeedback : MonoBehaviour
         if (source.IsDead)
         {
             if (isPlayer) animator.CrossFadeInFixedTime("Defeat", .12f);
-            else animator.CrossFadeInFixedTime("Death", .08f);
+            else
+            {
+                animator.CrossFadeInFixedTime("Death", .08f);
+                foreach (var visual in GetComponentsInChildren<EnemyVisibility>())
+                    visual.FadeOut();
+            }
             foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
             return;
         }

@@ -8,6 +8,7 @@ public class RuneRail : MonoBehaviour
     [SerializeField] private float insertHeight = 0.35f;
     [SerializeField] private float insertDuration = .082f;
     [SerializeField] private RuneData[] runeTypes;
+    private const int MinimumCardCount = 2;
     private const int InitialCardCount = 4;
     private const int MaxCapacity = 8;
     [SerializeField] private BattleResolver battleResolver;
@@ -74,7 +75,7 @@ public class RuneRail : MonoBehaviour
         return new Vector3(x, 0, 0);
     }
 
-    public IEnumerator InsertCard(RuneData data, Vector3? contact = null)
+    private IEnumerator SeatCard(RuneData data, Vector3? contact = null)
     {
         // TODO 1：计算中央插入下标
         int insertIndex = entries.Count / 2;
@@ -95,6 +96,12 @@ public class RuneRail : MonoBehaviour
             battleResolver.Present(CombatCue.CardHit, contact.Value, data.RuneColor, transform.TransformPoint(targetLocalPosition)-contact.Value);
         yield return StartCoroutine(AnimateLayout());
         if (!contact.HasValue) battleResolver.Present(CombatCue.Seat, newCard.transform.position, data.RuneColor);
+    }
+
+    public IEnumerator InsertCard(RuneData data, Vector3? contact = null)
+    {
+        yield return StartCoroutine(SeatCard(data, contact));
+
         int combo = 0;
         while (!ownerHealth.IsDead &&
                 TryFindMatch(out int startIndex, out int matchCount))
@@ -307,15 +314,14 @@ public class RuneRail : MonoBehaviour
         }
         LayoutChanged?.Invoke();
     }
-    public IEnumerator InsertRandomCard()
+    private RuneData PickRandomRune() => runeTypes[Random.Range(0, runeTypes.Length)];
+
+    public IEnumerator InsertRandomCard() => InsertCard(PickRandomRune());
+
+    public IEnumerator RefillMinimum()
     {
-        // TODO 1：
-        // 从 runeTypes 中随机选择一种符牌
-        RuneData randomRune = runeTypes[Random.Range(0, runeTypes.Length)];
-        // TODO 2：
-        // 调用 InsertCard()
-        // 等待全部插入和消除结算完成
-        yield return InsertCard(randomRune);
+        while (!ownerHealth.IsDead && entries.Count < MinimumCardCount)
+            yield return SeatCard(PickRandomRune());
     }
     public void ClearRail()
     {

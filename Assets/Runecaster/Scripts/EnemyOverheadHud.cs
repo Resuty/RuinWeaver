@@ -15,6 +15,7 @@ public sealed class EnemyOverheadHud : MonoBehaviour
     public float fadeDuration=.40f;
     public RectTransform Box => (RectTransform)transform;
     public bool Visible => group.alpha>.001f;
+    public string IntentCaption => intent ? GameText.Get("intent"+(int)intent.CurrentIntent.Type,intent.CurrentIntent.Amount) : "";
     public Vector3 AnchorPosition => worldAnchor.position+worldOffset;
     CombatHealth health;
     EnemyIntentController intent;

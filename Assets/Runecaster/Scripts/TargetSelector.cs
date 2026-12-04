@@ -39,6 +39,7 @@ public class TargetSelector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameSettings.BlocksBattleInput) return;
         if(selectCenter.action.WasPressedThisFrame())   SelectTarget(1);
         else if(selectLeft.action.WasPressedThisFrame())    SelectTarget(0);
         else if(selectRight.action.WasPressedThisFrame())   SelectTarget(2);

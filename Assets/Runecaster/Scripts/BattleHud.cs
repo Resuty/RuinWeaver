@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [DefaultExecutionOrder(200)]
@@ -12,9 +11,9 @@ public sealed class BattleHud : MonoBehaviour
     public RuneTrayView tray;
     public Camera worldCamera;
     public float edgeInset = 12, separation = 6, anchorGap = 10;
-    public Text notice, overlayTitle, overlayInfo, actionText;
+    public Text notice, overlayTitle, overlayInfo, actionText, returnText;
     public GameObject overlay;
-    public Button action;
+    public Button action, returnButton;
     public Color accent = new Color(.91f,.75f,.44f);
     public BattleResolver resolver;
     public RuneThrowController thrower;
@@ -25,23 +24,32 @@ public sealed class BattleHud : MonoBehaviour
     private Rect[] occupied;
     private BattleResult result;
     private int noticeRevision;
+    private RuneData noticeRune;
+    private int noticeCount,noticeCombo;
+    private GameSettings settings;
     void Start()
     {
-        var font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial" }, 28);
-        if (font) foreach (var label in GetComponentsInChildren<Text>(true)) label.font = font;
+        settings=GetComponent<GameSettings>();
+        settings.Initialize(thrower.BattleActions, audioView.musicBus.audioMixer, audioView.select, audioView.SetUserMute);
+        canvasRect = SceneFlow.Current.Fit((RectTransform)transform);
+        GetComponent<SettingsPanelView>().Initialize(settings,canvasRect,this);
+        settings.LanguageChanged+=RefreshLanguage;
+        settings.Changed+=RefreshReady;
         enemies = resolver.Enemies.ToArray();
-        canvasRect=(RectTransform)transform;
         occupied=new Rect[plates.Length];
         for(int i=0;i<plates.Length;i++) plates[i].Bind(enemies[i]);
         caster.Bind(resolver.Player);
+        RefreshLanguage();
 
         resolver.Matched += Match;
         thrower.Settled += Settled;
         thrower.StateChanged += RefreshReady;
         selector.TargetChanged += Highlight;
-        action.onClick.AddListener(Proceed);
-        overlay.SetActive(true);
+        action.onClick.AddListener(() => LeaveResult(SceneFlow.Battle));
+        returnButton.onClick.AddListener(() => LeaveResult(SceneFlow.Menu));
+        overlay.SetActive(false);
         Highlight(selector.CurrentIndex);
+        thrower.StartBattle();
         RefreshReady();
     }
     void OnDestroy()
@@ -51,12 +59,13 @@ public sealed class BattleHud : MonoBehaviour
         if(resolver) resolver.Matched -= Match;
         if(thrower) { thrower.Settled -= Settled; thrower.StateChanged -= RefreshReady; }
         if(selector) selector.TargetChanged -= Highlight;
+        if(settings) {settings.LanguageChanged-=RefreshLanguage;settings.Changed-=RefreshReady;}
     }
-    void Proceed()
+    void LeaveResult(string destination)
     {
-        if (result != BattleResult.Ongoing) { SceneManager.LoadScene(gameObject.scene.buildIndex); return; }
-        overlay.SetActive(false);
-        thrower.StartBattle();
+        if (result == BattleResult.Ongoing || GameSettings.BlocksBattleInput) return;
+        settings.Feedback();
+        SceneFlow.Current.Go(destination);
     }
     void Highlight(int index)
     {
@@ -68,7 +77,9 @@ public sealed class BattleHud : MonoBehaviour
     void LateUpdate()
     {
         if(!canvasRect) return;
-        Rect screen=Screen.safeArea;
+        Rect safe = Screen.safeArea, view = worldCamera.pixelRect;
+        Rect screen = Rect.MinMaxRect(Mathf.Max(safe.xMin, view.xMin), Mathf.Max(safe.yMin, view.yMin),
+            Mathf.Min(safe.xMax, view.xMax), Mathf.Min(safe.yMax, view.yMax));
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect,screen.min,null,out var low);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect,screen.max,null,out var high);
         low+=Vector2.one*edgeInset; high-=Vector2.one*edgeInset;
@@ -114,9 +125,40 @@ public sealed class BattleHud : MonoBehaviour
         }
     }
 
+    void RefreshLanguage()
+    {
+        foreach(var label in GetComponentsInChildren<Text>(true))label.font=GameText.Font;
+        bool won = result == BattleResult.Victory;
+        overlayTitle.text = result == BattleResult.Ongoing ? "" : GameText.Get(won ? "victoryTitle" : "defeatTitle");
+        overlayInfo.text = result == BattleResult.Ongoing ? "" : GameText.Get(won ? "victory" : "defeat");
+        actionText.text = GameText.Get("retry");
+        returnText.text = GameText.Get("returnMenu");
+        LabelName(caster.transform,"caster");
+        for(int i=0;i<plates.Length;i++)
+        {
+            LabelName(plates[i].transform,"enemy"+i);
+            plates[i].vitals.RefreshLanguage();
+        }
+        caster.RefreshLanguage();
+        RefreshNotice();
+    }
+
+    static void LabelName(Transform root,string key)
+    {
+        var title=root.GetComponentsInChildren<Text>(true).FirstOrDefault(t=>t.name=="Name");
+        if(title)title.text=GameText.Get(key);
+    }
+
+    void RefreshNotice()
+    {
+        if(noticeRune) notice.text=$"{GameText.Rune(noticeRune.Type)} × {noticeCount}"+
+            (noticeCombo>1 ? "    "+GameText.Get("combo",noticeCombo) : "");
+    }
+
     void Match(CombatHealth target,RuneData data,int count,int combo)
     {
-        notice.text=$"{data.DisplayName}  × {count}"+(combo>1 ? $"    {combo} 连锁" : "");
+        noticeRune=data;noticeCount=count;noticeCombo=combo;
+        RefreshNotice();
         notice.color=Color.Lerp(data.RuneColor,Color.white,.42f);
 
         StartCoroutine(ClearNotice(++noticeRevision));
@@ -124,7 +166,7 @@ public sealed class BattleHud : MonoBehaviour
     IEnumerator ClearNotice(int revision)
     {
         yield return new WaitForSeconds(1);
-        if(revision==noticeRevision)notice.text="";
+        if(revision==noticeRevision){noticeRune=null;notice.text="";}
     }
     void Settled(BattleResult value)
     {
@@ -137,9 +179,7 @@ public sealed class BattleHud : MonoBehaviour
     IEnumerator ShowResult()
     {
         yield return new WaitForSeconds(.75f);
-        overlayTitle.text=result==BattleResult.Victory ? "遗迹已平息" : "符术中断";
-        overlayInfo.text=result==BattleResult.Victory ? "战斗胜利" : "战斗失败";
-        actionText.text="重新挑战";
+        RefreshLanguage();
         overlay.SetActive(true);
     }
 }

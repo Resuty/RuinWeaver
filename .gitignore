@@ -8,3 +8,6 @@
 *.csproj
 *.sln
 *.slnx
+
+/output/
+*.log

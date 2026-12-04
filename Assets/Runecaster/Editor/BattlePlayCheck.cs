@@ -105,22 +105,21 @@ public static class BattlePlayCheck
     {
         yield return Frames(3);Bind();
         Check(battle.Enemies.All(h=>h.CurrentHP==48 && h.Shield==0 && h.GetComponentInChildren<RuneRail>().Entries.Count==4),"initial enemy state");
-        Check(battle.Player.CurrentHP==48 && deck.GetPreview().Count==5 && !hud.thrower.CanThrow,"initial player state");
+        Check(battle.Player.CurrentHP==48 && deck.GetPreview().Count==5 && hud.thrower.CanThrow && !hud.overlay.activeSelf,"automatic battle start");
         var bag=Field<Queue<RuneData>>(deck,"queue");
         Check(bag.Count==9 && bag.GroupBy(d=>d.Type).All(g=>g.Count()==3),"bag");
-        yield return Click(RectTransformUtility.WorldToScreenPoint(null,hud.action.transform.position));
-        if (!hud.thrower.CanThrow)
-        {
-            var module=Object.FindFirstObjectByType<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
-            var es=UnityEngine.EventSystems.EventSystem.current;
-            Debug.Log("RUNE_INPUT_DIAG focus="+Application.isFocused+" es="+es.isFocused+" point="+module.point.action.ReadValue<Vector2>()+" mouse="+mouse.position.ReadValue()+" click="+module.leftClick.action.enabled+" ray="+module.GetLastRaycastResult(mouse.deviceId).gameObject+" button="+hud.action.transform.position);
-        }
-        yield return Until(()=>hud.thrower.CanThrow,"start button");
+        yield return new WaitForSecondsRealtime(.4f);
     }
     static IEnumerator Throw(bool click=false)
     {
         int turn=turns,previous=draws;
-        if(click)yield return Click(tray.ScreenPoint(0));else yield return KeyPress(Key.Space);
+        if(click)
+        {
+            int slot=deck.SelectedSlot;
+            yield return Click(tray.ScreenPoint(slot));
+            yield return Click(tray.ScreenPoint(slot));
+        }
+        else yield return KeyPress(Key.Space);
         yield return Until(()=>turns==turn+1,"throw settlement, draws="+draws+" turn="+turn+" busy="+hud.thrower.Busy);
         Check(draws==previous+1 && !hud.thrower.Busy,"unlock or queue");
     }
@@ -161,7 +160,7 @@ public static class BattlePlayCheck
         }
         Vector2 enemyPoint=Camera.main.WorldToScreenPoint(battle.Enemies[0].transform.Find("HitAnchor").position);
         yield return Click(enemyPoint);Check(hud.selector.CurrentIndex==0,"mouse enemy at "+enemyPoint);
-        yield return Click(tray.ScreenPoint(2));Check(draws==0 && !hud.thrower.Busy,"preview click changed deck");
+        yield return Click(tray.ScreenPoint(4));Check(draws==0 && !hud.thrower.Busy,"preview click changed deck");
         Seed(0,new[]{0,0,1,1,0},1);
         int initial=battle.Enemies[0].GetComponent<EnemyIntentController>().RemainingThrows;
         yield return Throw(true);

@@ -14,6 +14,20 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-8648521472401554469
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: c5329eb20dcbb8140a4114ed6348ea66
+  m_EffectName: Attenuation
+  m_MixLevel: 42c38434287607743a3e280c3d16f54d
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-7985310916127276807
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -146,6 +160,20 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-1125306969875328466
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: f00edd058605ebf43875e6abde792d82
+  m_EffectName: Attenuation
+  m_MixLevel: 50fe23f4b3b248c439cdadd63e481b4f
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -161,7 +189,15 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 5c2d5cf8651a9a04cb314c136de7c412
+    name: SettingsMaster
+  - guid: 205e6abd7f00704479ae1fc0bb4d7a0f
+    name: SettingsBGM
+  - guid: 3aea39f2690124b49aca4dec1a1c4650
+    name: SettingsSFX
+  - guid: 28634ecf90b7b5e4ea5010c466c046aa
+    name: SettingsUI
   m_AudioMixerGroupViews:
   - guids:
     - f5474e624a0431347ad2ea1b4c1f5954
@@ -171,6 +207,8 @@ AudioMixerController:
     - 195ad02939659f446aaaa4faeebd0583
     - 6b9d0102bb6706f4ba197d7c03ea96c9
     - 3065323e08181fe46bc7490f14891698
+    - 86344a144569088449d18a4669800cab
+    - 7a2760ff26318dd43a2f11ec4cbe7394
     name: Battle
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -185,11 +223,8 @@ AudioMixerGroupController:
   m_GroupID: f5474e624a0431347ad2ea1b4c1f5954
   m_Children:
   - {fileID: -6613135571097849732}
-  - {fileID: 8947352098596725432}
-  - {fileID: 5353452057727572378}
-  - {fileID: -4300769311480823788}
-  - {fileID: -2074962490288886373}
-  - {fileID: -2605783009404181991}
+  - {fileID: 1708131784869740487}
+  - {fileID: 2306403106905093300}
   m_Volume: 5c2d5cf8651a9a04cb314c136de7c412
   m_Pitch: 046f9104a4979b341964fe03933d79e7
   m_Send: 00000000000000000000000000000000
@@ -224,6 +259,49 @@ AudioMixerSnapshotController:
   m_SnapshotID: a35e689f1dd885746aadec411c0c862f
   m_FloatValues: {}
   m_TransitionOverrides: {}
+--- !u!243 &1708131784869740487
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SFX
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 86344a144569088449d18a4669800cab
+  m_Children:
+  - {fileID: 8947352098596725432}
+  - {fileID: 5353452057727572378}
+  - {fileID: -2605783009404181991}
+  - {fileID: -4300769311480823788}
+  - {fileID: -2074962490288886373}
+  m_Volume: 3aea39f2690124b49aca4dec1a1c4650
+  m_Pitch: 964bd770369269d4dbcc7adc3dbd8992
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -8648521472401554469}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &2306403106905093300
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 7a2760ff26318dd43a2f11ec4cbe7394
+  m_Children: []
+  m_Volume: 28634ecf90b7b5e4ea5010c466c046aa
+  m_Pitch: befe6f2c86c4fe44db0a7ade5124e61e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -1125306969875328466}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!244 &4642814717665311210
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

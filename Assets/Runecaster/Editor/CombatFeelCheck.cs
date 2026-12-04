@@ -39,7 +39,7 @@ public static class CombatFeelCheck
         if (!Application.isPlaying) throw new Exception("Enter BattleScene Play Mode first.");
         EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView")).Focus();
         hud=Object.FindFirstObjectByType<BattleHud>();
-        if(hud.thrower.BattleStarted) throw new Exception("Use a fresh play session.");
+        if(!hud || hud.thrower.Busy || hud.overlay.activeSelf) throw new Exception("Use a fresh BattleScene Play session.");
         alternateMix=alternate;
         if(alternate)
         {
@@ -81,7 +81,7 @@ public static class CombatFeelCheck
     {
         if(!Application.isPlaying) throw new Exception("Enter BattleScene Play Mode first.");
         hud=Object.FindFirstObjectByType<BattleHud>();
-        if(hud.thrower.BattleStarted)throw new Exception("Start a fresh Play Mode session.");
+        if(!hud || hud.thrower.Busy || hud.overlay.activeSelf)throw new Exception("Start a fresh BattleScene Play session.");
         EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView")).Focus();
         types=new[]{"Crack","Seal","Resonance"}.Select(n=>AssetDatabase.LoadAssetAtPath<RuneData>("Assets/Runecaster/Data/Runes/"+n+".asset")).ToArray();
         done=false;
@@ -93,7 +93,6 @@ public static class CombatFeelCheck
     {
         hud.audioView.music.mute=true;hud.audioView.effects.mute=true;
         var original=hud.audioView.runeSounds;
-        hud.action.onClick.Invoke();
         hud.resolver.Presented+=Observe;
         try
         {
@@ -147,12 +146,11 @@ public static class CombatFeelCheck
     public static void CheckLoops()
     {
         hud=Object.FindFirstObjectByType<BattleHud>();
-        if (!Application.isPlaying || hud.thrower.BattleStarted) throw new Exception("Start a fresh Play Mode session.");
+        if (!Application.isPlaying || !hud || hud.thrower.Busy || hud.overlay.activeSelf) throw new Exception("Start a fresh Play Mode session.");
         hud.StartCoroutine(LoopBoundaries());
     }
     static IEnumerator LoopBoundaries()
     {
-        hud.action.onClick.Invoke();
         var music=hud.audioView.music;
         var original=music.clip;
         bool muted=hud.audioView.effects.mute;
@@ -203,13 +201,12 @@ public static class CombatFeelCheck
     static void CheckEnd(bool win)
     {
         hud=Object.FindFirstObjectByType<BattleHud>();
-        if(!Application.isPlaying || hud.thrower.BattleStarted) throw new Exception("Start a fresh Play Mode session.");
+        if(!Application.isPlaying || !hud || hud.thrower.Busy || hud.overlay.activeSelf) throw new Exception("Start a fresh Play Mode session.");
         hud.StartCoroutine(Ending(win));
     }
     static IEnumerator Ending(bool win)
     {
         types=new[]{"Crack","Seal","Resonance"}.Select(n=>AssetDatabase.LoadAssetAtPath<RuneData>("Assets/Runecaster/Data/Runes/"+n+".asset")).ToArray();
-        hud.action.onClick.Invoke();
         var enemies=hud.resolver.Enemies;
         if(win)
         {
@@ -239,6 +236,55 @@ public static class CombatFeelCheck
             Require(enemies.All(h=>h.GetComponentInChildren<RuneRail>().GetComponentsInChildren<Renderer>(true).All(r=>r.forceRenderingOff)),"victory rail visibility");
         }
         Debug.Log("RUNE_FEEL_END_AUDIO "+hud.resolver.GetBattleResult());
+    }
+
+    [MenuItem("Tools/Runecaster/Check Minimum Rail Count")]
+    static void CheckMinimumRailCount()
+    {
+        if (!Application.isPlaying) throw new InvalidOperationException("Enter BattleScene Play Mode first.");
+        hud = Object.FindFirstObjectByType<BattleHud>();
+        types = new[] { "Crack", "Seal", "Resonance" }.Select(name =>
+            AssetDatabase.LoadAssetAtPath<RuneData>("Assets/Runecaster/Data/Runes/" + name + ".asset")).ToArray();
+        hud.StartCoroutine(VerifyMinimumRailCount());
+    }
+
+    static IEnumerator VerifyMinimumRailCount()
+    {
+        yield return null;
+        var enemies = hud.resolver.Enemies;
+        var intents = enemies.Select(enemy => enemy.GetComponent<EnemyIntentController>()).ToArray();
+        var countdowns = intents.Select(intent => intent.RemainingThrows).ToArray();
+
+        RailSeed(0, 0, 0);
+        enemies[0].AddShield(18);
+        yield return Rail(0).InsertCard(types[0]);
+        Require(Rail(0).Entries.Count == 0 && enemies[0].CurrentHP == 48, "shielded match leaves an empty rail");
+        yield return hud.resolver.ResolvePendingRuneInsertions();
+        Require(Rail(0).Entries.Count == 2 && Rail(0).Entries.Select((entry, i) =>
+            entry.Card.transform.localPosition == Rail(0).GetSlotLocalPosition(i, 2)).All(seated => seated),
+            "empty live rail refills to two seated cards");
+        Require(Rail(1).Entries.Count == 4 && Rail(2).Entries.Count == 4, "other rails keep their cards");
+
+        RailSeed(1, 0, 0, 1);
+        var survivor = Rail(1).Entries[2].Card;
+        yield return Rail(1).InsertCard(types[0]);
+        Require(Rail(1).Entries.Count == 1 && enemies[1].CurrentHP == 30, "match leaves one card and queues damage reward");
+        yield return hud.resolver.ResolvePendingRuneInsertions();
+        Require(Rail(1).Entries.Count == 2 && Rail(1).Entries[1].Card == survivor, "damage reward satisfies the minimum without an extra card");
+
+        RailSeed(1, 0, 0);
+        yield return Rail(1).InsertCard(types[0]);
+        Require(Rail(1).Entries.Count == 0 && enemies[1].CurrentHP == 12, "damaging match leaves an empty rail");
+        yield return hud.resolver.ResolvePendingRuneInsertions();
+        Require(Rail(1).Entries.Count == 2, "damage reward plus minimum refill leaves exactly two");
+
+        RailSeed(2, 0, 0);
+        enemies[2].TakeDamage(47);
+        yield return Rail(2).InsertCard(types[0]);
+        yield return hud.resolver.ResolvePendingRuneInsertions();
+        Require(enemies[2].IsDead && Rail(2).Entries.Count == 0, "dead rail stays empty");
+        Require(intents.Select(intent => intent.RemainingThrows).SequenceEqual(countdowns), "refills do not advance enemy countdowns");
+        Debug.Log("RUNE_MINIMUM_RAIL_PASS shield 0-to-2, reward 1-to-2, mixed refill 0-to-2, dead rail empty, countdowns stable");
     }
 
     static void Require(bool ok,string message) { if (!ok) throw new InvalidOperationException("RUNE_FEEL_FAIL "+message); }
@@ -313,7 +359,6 @@ public static class CombatFeelCheck
     {
         yield return null;
         start=Time.time;
-        hud.action.onClick.Invoke();
         hud.resolver.Presented+=Observe;
         hud.resolver.OrbImpact+=(h,c)=>{
             if(h==hud.resolver.Enemies[1] && fatalFrame>=0 && Time.frameCount>fatalFrame) hitsAfterDeath++;

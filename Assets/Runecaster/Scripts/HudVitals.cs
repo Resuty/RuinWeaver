@@ -10,7 +10,7 @@ public sealed class HudVitals : MonoBehaviour
     public float linger = .18f, catchUp = 1.25f;
     CombatHealth source;
     float holdUntil, clearAt;
-    int hitSum, absorbed;
+    int hitSum, absorbed, shieldGain;
     float pulseAt = -1f;
     public void Bind(CombatHealth health)
     {
@@ -36,18 +36,28 @@ public sealed class HudVitals : MonoBehaviour
         if(Time.unscaledTime>=clearAt){hitSum=0;absorbed=0;}
         hitSum+=hpLoss;
         absorbed+=Mathf.Max(0,shieldLoss);
-        string hp=hitSum>0 ? $"−{hitSum}" : string.Empty;
-        string shield=shieldLoss<0 ? $"护盾 +{-shieldLoss}" : absorbed>0 ? $"吸收 {absorbed}" : string.Empty;
-        feedback.text=(hp+"  "+shield).Trim();
+        shieldGain=Mathf.Max(0,-shieldLoss);
+        RefreshLanguage();
         pulseAt=Time.unscaledTime;
         clearAt=Time.unscaledTime+.75f;
         if(afterimage.fillAmount<life.fillAmount) afterimage.fillAmount=life.fillAmount;
     }
+    public void RefreshLanguage()
+    {
+        if(!feedback)return;
+        if(timeCleared()) {feedback.text="";return;}
+        string hp=hitSum>0 ? $"−{hitSum}" : "";
+        string shield=shieldGain>0 ? GameText.Get("shieldGain",shieldGain) : absorbed>0 ? GameText.Get("absorbed",absorbed) : "";
+        feedback.text=(hp+"  "+shield).Trim();
+    }
+
+    bool timeCleared() => hitSum==0 && absorbed==0 && shieldGain==0;
+
     void Update()
     {
         if(Time.unscaledTime>=holdUntil && afterimage.fillAmount>life.fillAmount)
             afterimage.fillAmount=Mathf.MoveTowards(afterimage.fillAmount,life.fillAmount,catchUp*Time.unscaledDeltaTime);
         if(clearAt>0) feedback.rectTransform.localScale = Vector3.one * (1f + .24f * Mathf.Clamp01(1f - (Time.unscaledTime-pulseAt)/.12f));
-        if(clearAt>0 && Time.unscaledTime>=clearAt){feedback.text="";clearAt=0;}
+        if(clearAt>0 && Time.unscaledTime>=clearAt){feedback.text="";clearAt=0;hitSum=absorbed=shieldGain=0;}
     }
 }

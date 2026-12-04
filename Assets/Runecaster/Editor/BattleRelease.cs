@@ -7,13 +7,15 @@ using UnityEngine;
 public static class BattleRelease
 {
     public const string Scene = "Assets/Scenes/BattleScene.unity";
+    public static string[] GameScenes => new[] { MainMenuSetup.ScenePath, Scene };
+
     [MenuItem("Tools/Runecaster/Build Windows Game")]
     public static void Build()
     {
-        var path = Path.GetFullPath("Builds/Windows/Runecaster.exe");
+        var path = Path.GetFullPath("Builds/Windows/Ruinweaver.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-            scenes = new[]{Scene}, target=BuildTarget.StandaloneWindows64,
+            scenes = GameScenes, target=BuildTarget.StandaloneWindows64,
             locationPathName=path, options=BuildOptions.None
         });
         if(report.summary.result != BuildResult.Succeeded)

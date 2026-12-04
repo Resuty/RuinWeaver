@@ -18,15 +18,31 @@ public class RuneThrowController : MonoBehaviour
     private Transform lockedHitAnchor;
     private RuneRail lockedRail;
     private bool awaitingRelease, awaitingResolution;
+    private int lockedSlot;
+    private InputAction[] cardActions;
+    public InputActionAsset BattleActions => throwAction.action.actionMap.asset;
     private float releaseDeadline;
     public bool BattleStarted { get; private set; }
     public bool Busy => awaitingRelease || awaitingResolution;
-    public bool CanThrow => BattleStarted && !Busy && battleResolver.GetBattleResult() == BattleResult.Ongoing;
+    public bool CanThrow => !GameSettings.BlocksBattleInput && BattleStarted && !Busy && battleResolver.GetBattleResult() == BattleResult.Ongoing;
     public event Action StateChanged;
     public event Action<BattleResult> Settled;
 
-    private void OnEnable() => throwAction.action.Enable();
-    private void OnDisable() => throwAction.action.Disable();
+    private void OnEnable()
+    {
+        var map = throwAction.action.actionMap;
+        cardActions = new[]{map.FindAction("SelectCard1",true),map.FindAction("SelectCard2",true),map.FindAction("SelectCard3",true)};
+        foreach (var action in cardActions) action.Enable();
+        throwAction.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        foreach (var action in cardActions) action.Disable();
+        throwAction.action.Disable();
+    }
+
+    public bool SelectCard(int slot) => CanThrow && runeQueue.Select(slot);
 
     public void StartBattle()
     {
@@ -45,6 +61,8 @@ public class RuneThrowController : MonoBehaviour
             LockDirection(false);
             StateChanged?.Invoke();
         }
+        for (int i = 0; i < cardActions.Length; i++)
+            if (cardActions[i].WasPressedThisFrame()) { SelectCard(i); break; }
         if (throwAction.action.WasPressedThisFrame()) RequestThrow();
     }
 
@@ -56,6 +74,7 @@ public class RuneThrowController : MonoBehaviour
         var rail = target.GetComponentInChildren<RuneRail>();
         var anchor = target.Find("HitAnchor");
         if (!anchor || !rail || !animationController.TryPlayThrow()) return false;
+        lockedSlot = runeQueue.SelectedSlot;
         lockedHitAnchor = anchor;
         lockedRail = rail;
         awaitingRelease = true;
@@ -85,7 +104,7 @@ public class RuneThrowController : MonoBehaviour
         }
         awaitingResolution = true;
         battleResolver.Present(CombatCue.Release, card.transform.position);
-        var data = runeQueue.DrawNext();
+        var data = runeQueue.DrawAt(lockedSlot);
         handView.RefreshCard();
         var rail = lockedRail;
         card.transform.localScale *= airborneScaleMultiplier;
